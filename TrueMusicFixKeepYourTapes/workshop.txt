@@ -1,0 +1,6 @@
+version=1
+id=3849910817
+title=TrueMusic Fix - Keep Your Tapes
+description=Keep the name, condition and modData from cassettes while inserting/removing them form True Music devices
+tags=Build 42;Audio
+visibility=unlisted
