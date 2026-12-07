@@ -1,5 +1,5 @@
 name=True Music Fix - Keep Your Tapes
-id=True Music Fix - Keep Your Tapes
+id=TrueMusicFixKeepYourTapes
 description=Keep the name, condition and modData from cassettes  while inserting/removing them form True Music devices
 require=\truemusic
 versionMin=42.0

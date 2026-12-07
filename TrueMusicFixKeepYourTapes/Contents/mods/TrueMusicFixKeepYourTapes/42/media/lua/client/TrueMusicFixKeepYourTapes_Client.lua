@@ -1,17 +1,16 @@
 -- TrueMusicFixKeepYourTapes_Client.lua
--- Wraps True Music's AddMedia / RemoveMedia to store and restore the cassette snapshot.
+-- Replaces True Music's AddMedia / RemoveMedia with Build 42 multiplayer-safe versions.
+--
+-- True Music changes the inventory locally (DoRemoveItem / AddItem / removeItemOnServer),
+-- which B42 does not sync. Here the device state is still handled like True Music does,
+-- but every inventory change is done by the server (TrueMusicFixKeepYourTapes_Server.lua).
 
 require "TCMusicClientFunctions"
 require "RadioCom/ISTCBoomboxAction"
+require "RadioCom/RadioWindowModules/TCRWMMedia"
 require "TrueMusicFixKeepYourTapes_Shared"
 
-if not ISTCBoomboxAction or not TCMusic then
-    TMFixKeepYourTapes.serverLog("True Music is not loaded, patch will not be applied")
-    return
-end
-TMFixKeepYourTapes.serverLog("True Music loaded successfully")
-if ISTCBoomboxAction.__tmFixKeepYourTapesPatched then return end
-ISTCBoomboxAction.__tmFixKeepYourTapesPatched = true
+local KYT = TMFixKeepYourTapes
 
 ---------------------------------------------------------------------------
 -- Helpers
@@ -20,127 +19,203 @@ local function getTC(action)
     return action.device and action.device:getModData().tcmusic
 end
 
-local function getDeviceType(action)
-    local tc = getTC(action)
-    return tc and tc.deviceType
-end
-
-local function slotKey(slot)
-    return "s" .. tostring(slot or 1)   -- string key: avoids sparse numeric tables when serializing
-end
-
--- Same slot logic True Music uses in performAddMedia
-local function getAddSlot(action)
-    if TCMusic.isBoomboxDevice(action.device) then
-        return action.mediaSlot or 1
+--- Multiplayer: send to the server. Single player: run the server handler directly.
+local function sendCommand(player, command, args)
+    if isClient() then
+        sendClientCommand(player, KYT.MODULE, command, args)
+    elseif KYT.Commands and KYT.Commands[command] then
+        KYT.Commands[command](player, args)
     end
-    return 1
 end
 
--- Same slot logic True Music uses in performRemoveMedia
-local function getRemoveSlot(action)
-    if TCMusic.isBoomboxDevice(action.device) then
-        local tc = getTC(action)
-        return action.mediaSlot or (tc and tc.activeMediaSlot) or 1
+---------------------------------------------------------------------------
+-- AddMedia
+---------------------------------------------------------------------------
+local function performAddMedia(self)
+    local item = self.secondaryItem
+    if not (item and self:isValidAddMedia()) then return end
+
+    local tc = getTC(self)
+    local deviceType = tc.deviceType
+
+    -- the UI moves the medium to the main inventory first (see addMediaAux below)
+    if not self.character:getInventory():containsID(item:getID()) then
+        KYT.serverLog("performAddMedia: item not in main inventory, aborted")
+        return
     end
-    return 1
-end
 
-local function readSnapshot(action, slot)
-    TMFixKeepYourTapes.serverLog("readSnapshot: " .. tostring(slot))
-    if getDeviceType(action) == "VehiclePart" then
-        -- Vehicle: the snapshot lives on the installed radio item (it travels with the radio)
-        local radio = action.device:getInventoryItem()
-        return radio and radio:getModData()[TMFixKeepYourTapes.VEHICLE_KEY]
-    end
-    -- Boombox / walkman / world object: stored inside tcmusic, so it travels when
-    -- True Music copies tcmusic while picking up or placing the device.
-    local tc = getTC(action)
-    return tc and tc.tmKeepYourTapes and tc.tmKeepYourTapes[slotKey(slot)]
-end
-
---- snap = nil clears the snapshot
-local function writeSnapshot(action, slot, snap)
-    TMFixKeepYourTapes.serverLog("writeSnapshot: slot " .. tostring(slot) .. ", snap " .. tostring(snap))
-
-    local deviceType = getDeviceType(action)
     if deviceType == "VehiclePart" then
-        TMFixKeepYourTapes.serverLog("writeSnapshot: IS VehiclePart")
-        -- The part item's modData is written by the server (see TrueMusicFixKeepYourTapes_Server.lua)
-        local vehicle = action.device:getVehicle()
+        -- the server removes the item, stores the snapshot and updates the radio
+        local vehicle = self.device:getVehicle()
         if vehicle then
-            TMFixKeepYourTapes.serverLog("writeSnapshot: sendClientCommand (setVehicleSnapshot) vehicle " .. tostring(vehicle:getId()) .. ", snap " .. tostring(snap))
-            sendClientCommand(action.character, TMFixKeepYourTapes.MODULE, "setVehicleSnapshot",
-                { vehicle = vehicle:getId(), snapshot = snap })
+            sendCommand(self.character, "insertVehicleMedia", { vehicle = vehicle:getId(), itemId = item:getID() })
         end
         return
     end
 
-    local tc = getTC(action)
-    if not tc then return end
-    tc.tmKeepYourTapes = tc.tmKeepYourTapes or {}
-    tc.tmKeepYourTapes[slotKey(slot)] = snap
-    if deviceType == "IsoObject" then
-        action.device:transmitModData()
-    end
-end
-
----------------------------------------------------------------------------
--- AddMedia: take the snapshot BEFORE True Music destroys the item
----------------------------------------------------------------------------
-local origAdd = ISTCBoomboxAction.performAddMedia
-
-function ISTCBoomboxAction:performAddMedia()
-    local item = self.secondaryItem
-    local willInsert = item and item:getContainer() and self:isValidAddMedia()
-    local snap = willInsert and TMFixKeepYourTapes.take(item) or nil
-    local slot = getAddSlot(self)
-
-    TMFixKeepYourTapes.serverLog("performAddMedia: item " ..tostring(item) .. ", willInsert " ..tostring(willInsert) .. ", slot " ..tostring(slot))
-
-    origAdd(self)   -- True Music: stores the type in tcmusic and destroys the item
-
-    if snap then
-        writeSnapshot(self, slot, snap)
-    end
-end
-
----------------------------------------------------------------------------
--- RemoveMedia: temporarily replaces TCMusic.createMediaItem so that
--- True Music hands back the cassette rebuilt from the snapshot.
----------------------------------------------------------------------------
-local origRemove = ISTCBoomboxAction.performRemoveMedia
-
-function ISTCBoomboxAction:performRemoveMedia()
-    TMFixKeepYourTapes.serverLog("performRemoveMedia")
-
-    if not (self:isValidRemoveMedia() and self.character:getInventory()) then
-        return origRemove(self)
-    end
-
-    local slot = getRemoveSlot(self)
-    local snap = readSnapshot(self, slot)
-    if not snap then
-        TMFixKeepYourTapes.serverLog("performRemoveMedia: snap not found")
-        return origRemove(self)   -- no snapshot: original behavior (recreate by type)
-    end
-
-    local origCreate = TCMusic.createMediaItem
-    TCMusic.createMediaItem = function(mediaType)
-        -- only use the snapshot if it matches the media actually being ejected
-        if mediaType == snap.type then
-            local restored = TMFixKeepYourTapes.restore(snap)
-            if restored then return restored end
+    -- Boombox / walkman / world player: device state handled client-side, like True Music
+    local mediaType = item:getType()
+    local slot = 1
+    if TCMusic.isBoomboxDevice(self.device) then
+        slot = self.mediaSlot or 1
+        local slots = TCMusic.getBoomboxMediaSlots(tc)
+        slots[slot] = mediaType
+        if not tc.mediaItem then
+            TCMusic.setBoomboxMediaSlot(tc, slot)
         end
-        return origCreate(mediaType)
+    else
+        tc.mediaItem = mediaType
     end
 
-    local ok, err = pcall(origRemove, self)
-    TCMusic.createMediaItem = origCreate   -- always restore, even if an error occurred
+    -- snapshot inside tcmusic, so it travels when True Music copies tcmusic
+    tc.tmKeepYourTapes = tc.tmKeepYourTapes or {}
+    tc.tmKeepYourTapes[KYT.slotKey(slot)] = KYT.take(item)
 
-    writeSnapshot(self, slot, nil)         -- the slot is now empty: clear the snapshot
+    if deviceType == "IsoObject" then
+        self.device:transmitModData()
+    end
 
-    if not ok then error(err) end
+    sendCommand(self.character, "removeItem", { itemId = item:getID() })
 end
 
-TMFixKeepYourTapes.serverLog("patch from AddMedia/RemoveMedia applied")
+---------------------------------------------------------------------------
+-- RemoveMedia
+---------------------------------------------------------------------------
+local function performRemoveMedia(self)
+    if not (self:isValidRemoveMedia() and self.character:getInventory()) then return end
+
+    local tc = getTC(self)
+    local deviceType = tc.deviceType
+    local isBoombox = TCMusic.isBoomboxDevice(self.device)
+    local slot = self.mediaSlot or tc.activeMediaSlot or 1
+    local resumeAutoplay = isBoombox and tc.autoplay and tc.isPlaying
+    local mediaItem = isBoombox and TCMusic.getBoomboxMediaSlots(tc)[slot] or tc.mediaItem
+    local removingActiveSlot = not isBoombox or slot == (tc.activeMediaSlot or 1)
+
+    if deviceType == "VehiclePart" then
+        local vehicle = self.device:getVehicle()
+        if vehicle and vehicle:getEmitter() then
+            vehicle:getEmitter():stopAll()
+        end
+        -- local copy for an immediate UI update; the server owns the real state
+        tc.mediaItem = nil
+        tc.isPlaying = false
+        if vehicle then
+            sendCommand(self.character, "ejectVehicleMedia", { vehicle = vehicle:getId() })
+        end
+        return
+    end
+
+    -- hand the medium back (created on the server from the snapshot)
+    local snapKey = KYT.slotKey(isBoombox and slot or 1)
+    local snap = tc.tmKeepYourTapes and tc.tmKeepYourTapes[snapKey]
+    if not (snap and snap.type == mediaItem) then
+        local script = KYT.findMediaScript(mediaItem)
+        snap = script and { type = mediaItem, fullType = script:getFullName() } or nil
+    end
+    if snap then
+        sendCommand(self.character, "giveItem", { snapshot = snap })
+    else
+        print("[Keep Your Tapes] media \"" .. tostring(mediaItem) .. "\" is not a registered item, nothing to give back")
+        self.character:Say(getText("IGUI_TC_media_lost"))
+    end
+    if tc.tmKeepYourTapes then
+        tc.tmKeepYourTapes[snapKey] = nil
+    end
+
+    -- stop the sound and clear the slot (same logic as True Music)
+    if removingActiveSlot then
+        if deviceType == "InventoryItem" then
+            local musicId = self.character:getModData().tcmusicid
+            if musicId then
+                self.character:getEmitter():stopSound(musicId)
+                self.character:getModData().tcmusicid = nil
+            end
+        else
+            local emitter = self.deviceData:getEmitter()
+            if emitter then
+                emitter:stopAll()
+            end
+        end
+    end
+
+    if isBoombox then
+        local slots = TCMusic.getBoomboxMediaSlots(tc)
+        slots[slot] = nil
+        if removingActiveSlot then
+            tc.mediaItem = nil
+            local nextSlot = TCMusic.getNextBoomboxMediaSlot(tc, tc.autoplay and slot or 0)
+            if nextSlot then
+                TCMusic.setBoomboxMediaSlot(tc, nextSlot)
+            else
+                tc.activeMediaSlot = nil
+                tc.mediaItem = nil
+            end
+            tc.isPlaying = false
+            local musicId
+            if deviceType == "InventoryItem" then
+                musicId = isClient() and self.character:getOnlineID() or self.character:getUsername()
+            else
+                musicId = "#" .. self.device:getX() .. "-" .. self.device:getY() .. "-" .. self.device:getZ()
+            end
+            ModData.getOrCreate("trueMusicData")["now_play"][musicId] = nil
+            if isClient() then ModData.transmit("trueMusicData") end
+        end
+    else
+        tc.mediaItem = nil
+        tc.isPlaying = false
+    end
+
+    if deviceType == "IsoObject" then
+        self.device:transmitModData()
+    end
+
+    if resumeAutoplay and tc.mediaItem then
+        self:performTogglePlayMedia()
+    end
+end
+
+---------------------------------------------------------------------------
+-- UI: move the medium to the main inventory before inserting it (like vanilla RWMMedia)
+---------------------------------------------------------------------------
+local function patchMediaPanel()
+    if TCRWMMedia.__kytPatched then return end
+    TCRWMMedia.__kytPatched = true
+
+    local origAddMediaAux = TCRWMMedia.addMediaAux
+    function TCRWMMedia:addMediaAux(item, slot)
+        if item:getWorldItem() and not luautils.walkAdj(self.player, item:getWorldItem():getSquare(), true) then
+            return
+        end
+        ISInventoryPaneContextMenu.transferIfNeeded(self.player, item)
+        return origAddMediaAux(self, item, slot)
+    end
+end
+
+---------------------------------------------------------------------------
+-- Install (now and again at game start, in case True Music's tables were recreated)
+---------------------------------------------------------------------------
+local function applyPatch()
+    if not (ISTCBoomboxAction and TCMusic and TCRWMMedia) then
+        KYT.serverLog("True Music is not loaded, patch not applied")
+        return
+    end
+    patchMediaPanel()
+    if ISTCBoomboxAction.__kytPatched then return end
+    ISTCBoomboxAction.__kytPatched = true
+    ISTCBoomboxAction.performAddMedia = performAddMedia
+    ISTCBoomboxAction.performRemoveMedia = performRemoveMedia
+    KYT.serverLog("AddMedia/RemoveMedia patch applied")
+end
+
+applyPatch()
+Events.OnGameStart.Add(applyPatch)
+
+-- server -> client notifications
+Events.OnServerCommand.Add(function(module, command, args)
+    if module ~= KYT.MODULE then return end
+    if command == "mediaLost" then
+        local player = getPlayer()
+        if player then player:Say(getText("IGUI_TC_media_lost")) end
+    end
+end)

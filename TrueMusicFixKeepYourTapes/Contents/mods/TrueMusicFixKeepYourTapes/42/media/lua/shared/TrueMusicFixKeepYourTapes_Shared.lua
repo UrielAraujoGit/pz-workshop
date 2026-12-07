@@ -1,11 +1,35 @@
 -- TrueMusicFixKeepYourTapes_Shared.lua
--- Helpers to take a "snapshot" of a cassette and rebuild it from that snapshot.
+-- Helpers shared by client and server: cassette snapshots, media lookup and logging.
 
 TMFixKeepYourTapes = TMFixKeepYourTapes or {}
 TMFixKeepYourTapes.MODULE      = "TrueMusicFixKeepYourTapes"   -- module name for sendClientCommand
 TMFixKeepYourTapes.VEHICLE_KEY = "TrueMusicFixKeepYourTapes"   -- key in the vehicle radio item's modData
 
 local MAX_DEPTH = 5
+
+--- Sends a log line to the server console (and prints it locally).
+function TMFixKeepYourTapes.serverLog(...)
+    local parts = {}
+    for i = 1, select("#", ...) do
+        parts[#parts + 1] = tostring(select(i, ...))
+    end
+    local msg = table.concat(parts, " ")
+
+    if isClient() then
+        -- multiplayer client: goes over the network to the server
+        -- (getPlayer() is nil while Lua files are still loading)
+        local player = getPlayer()
+        if player then
+            sendClientCommand(player, TMFixKeepYourTapes.MODULE, "log", { msg = msg })
+        end
+    end
+    print("[Keep Your Tapes] " .. msg)
+end
+
+--- Snapshot key for a device slot (string key: avoids sparse numeric tables when serializing).
+function TMFixKeepYourTapes.slotKey(slot)
+    return "s" .. tostring(slot or 1)
+end
 
 --- Deep copy limited to serializable values (string/number/boolean/table).
 function TMFixKeepYourTapes.copyValue(v, depth)
@@ -28,7 +52,23 @@ function TMFixKeepYourTapes.copyValue(v, depth)
     return nil
 end
 
---- Takes a snapshot of an InventoryItem (the cassette) before True Music destroys it.
+--- Finds the script item of a medium, by full type ("Tsarcraft.CassetteX") or by
+--- bare type ("CassetteX", what True Music stores). Same lookup order as True Music.
+function TMFixKeepYourTapes.findMediaScript(mediaType)
+    if type(mediaType) ~= "string" or mediaType == "" then return nil end
+    local sm = getScriptManager()
+    if string.find(mediaType, ".", 1, true) then
+        return sm:FindItem(mediaType)
+    end
+    return sm:FindItem("Tsarcraft." .. mediaType) or sm:FindItem(mediaType)
+end
+
+--- True if the script item is a True Music cassette or vinyl.
+function TMFixKeepYourTapes.isTrueMusicMedia(scriptItem)
+    return scriptItem ~= nil and GlobalMusic ~= nil and GlobalMusic[scriptItem:getName()] ~= nil
+end
+
+--- Takes a snapshot of an InventoryItem (the cassette) before it is removed.
 function TMFixKeepYourTapes.take(item)
     if not item then return nil end
     return {
@@ -41,36 +81,22 @@ function TMFixKeepYourTapes.take(item)
     }
 end
 
---- Sends a log line from the client to the server console.
-function TMFixKeepYourTapes.serverLog(...)
-    local parts = {}
-    for i = 1, select("#", ...) do
-        parts[#parts + 1] = tostring(select(i, ...))
-    end
-    local msg = table.concat(parts, " ")
-
-    if isClient() then
-        -- multiplayer client: goes over the network to the server
-        sendClientCommand(getPlayer(), TMFixKeepYourTapes.MODULE, "log", { msg = msg })
-    end
-    -- single player or the server itself: just print locally
-    print("[Keep Your Tapes] " .. msg)
-end
-
 --- Rebuilds the cassette from the snapshot. Returns nil if the item type no longer exists.
 function TMFixKeepYourTapes.restore(snap)
-    TMFixKeepYourTapes.serverLog("restore snap" ..tostring(snap))
     if type(snap) ~= "table" or not snap.fullType then
-        TMFixKeepYourTapes.serverLog("restore: snap type invalid")
-        return nil end
+        TMFixKeepYourTapes.serverLog("restore: invalid snapshot")
+        return nil
+    end
     if not getScriptManager():FindItem(snap.fullType) then
-        TMFixKeepYourTapes.serverLog("restore: snap fullType invalid")
-        return nil end
+        TMFixKeepYourTapes.serverLog("restore: unknown item type " .. tostring(snap.fullType))
+        return nil
+    end
 
     local item = instanceItem(snap.fullType)
     if not item then
-        TMFixKeepYourTapes.serverLog("restore: item invalid")
-        return nil end
+        TMFixKeepYourTapes.serverLog("restore: instanceItem failed for " .. tostring(snap.fullType))
+        return nil
+    end
 
     if snap.name then
         item:setName(snap.name)
@@ -88,8 +114,13 @@ function TMFixKeepYourTapes.restore(snap)
             md[k] = TMFixKeepYourTapes.copyValue(v, 0)
         end
     end
-    TMFixKeepYourTapes.serverLog("item created successfully " ..tostring(item))
-
     return item
 end
 
+--- Rebuilds a medium from a snapshot, falling back to a plain item of the given type.
+function TMFixKeepYourTapes.createMedia(snap, mediaType)
+    local item = snap and TMFixKeepYourTapes.restore(snap)
+    if item then return item end
+    local script = TMFixKeepYourTapes.findMediaScript(mediaType or (snap and snap.type))
+    return script and instanceItem(script:getFullName()) or nil
+end
