@@ -22,9 +22,13 @@ end
 --- Multiplayer: send to the server. Single player: run the server handler directly.
 local function sendCommand(player, command, args)
     if isClient() then
+        KYT.serverLog("sendCommand: " .. command .. " -> server")
         sendClientCommand(player, KYT.MODULE, command, args)
     elseif KYT.Commands and KYT.Commands[command] then
+        KYT.serverLog("sendCommand: " .. command .. " (single player, direct call)")
         KYT.Commands[command](player, args)
+    else
+        KYT.serverLog("sendCommand: " .. command .. " has no handler (server file not loaded?)")
     end
 end
 
@@ -33,10 +37,14 @@ end
 ---------------------------------------------------------------------------
 local function performAddMedia(self)
     local item = self.secondaryItem
-    if not (item and self:isValidAddMedia()) then return end
-
     local tc = getTC(self)
-    local deviceType = tc.deviceType
+    local deviceType = tc and tc.deviceType
+    KYT.serverLog("performAddMedia: item " .. KYT.describe(item) .. ", device " .. tostring(deviceType) ..
+        ", slot " .. tostring(self.mediaSlot))
+    if not (item and self:isValidAddMedia()) then
+        KYT.serverLog("performAddMedia: action not valid, skipped")
+        return
+    end
 
     -- the UI moves the medium to the main inventory first (see addMediaAux below)
     if not self.character:getInventory():containsID(item:getID()) then
@@ -70,6 +78,8 @@ local function performAddMedia(self)
     -- snapshot inside tcmusic, so it travels when True Music copies tcmusic
     tc.tmKeepYourTapes = tc.tmKeepYourTapes or {}
     tc.tmKeepYourTapes[KYT.slotKey(slot)] = KYT.take(item)
+    KYT.serverLog("performAddMedia: stored " .. tostring(mediaType) .. " in slot " .. tostring(slot) ..
+        " of " .. tostring(deviceType) .. ", snapshot " .. KYT.describeSnap(tc.tmKeepYourTapes[KYT.slotKey(slot)]))
 
     if deviceType == "IsoObject" then
         self.device:transmitModData()
@@ -82,7 +92,10 @@ end
 -- RemoveMedia
 ---------------------------------------------------------------------------
 local function performRemoveMedia(self)
-    if not (self:isValidRemoveMedia() and self.character:getInventory()) then return end
+    if not (self:isValidRemoveMedia() and self.character:getInventory()) then
+        KYT.serverLog("performRemoveMedia: action not valid, skipped")
+        return
+    end
 
     local tc = getTC(self)
     local deviceType = tc.deviceType
@@ -91,6 +104,8 @@ local function performRemoveMedia(self)
     local resumeAutoplay = isBoombox and tc.autoplay and tc.isPlaying
     local mediaItem = isBoombox and TCMusic.getBoomboxMediaSlots(tc)[slot] or tc.mediaItem
     local removingActiveSlot = not isBoombox or slot == (tc.activeMediaSlot or 1)
+    KYT.serverLog("performRemoveMedia: media " .. tostring(mediaItem) .. ", device " .. tostring(deviceType) ..
+        ", slot " .. tostring(slot) .. ", boombox " .. tostring(isBoombox) .. ", activeSlot " .. tostring(removingActiveSlot))
 
     if deviceType == "VehiclePart" then
         local vehicle = self.device:getVehicle()
@@ -109,7 +124,11 @@ local function performRemoveMedia(self)
     -- hand the medium back (created on the server from the snapshot)
     local snapKey = KYT.slotKey(isBoombox and slot or 1)
     local snap = tc.tmKeepYourTapes and tc.tmKeepYourTapes[snapKey]
-    if not (snap and snap.type == mediaItem) then
+    if snap and snap.type == mediaItem then
+        KYT.serverLog("performRemoveMedia: snapshot found for " .. snapKey .. ": " .. KYT.describeSnap(snap))
+    else
+        KYT.serverLog("performRemoveMedia: no matching snapshot for " .. snapKey .. " (found " ..
+            KYT.describeSnap(snap) .. "), recreating by type")
         local script = KYT.findMediaScript(mediaItem)
         snap = script and { type = mediaItem, fullType = script:getFullName() } or nil
     end
@@ -170,7 +189,10 @@ local function performRemoveMedia(self)
         self.device:transmitModData()
     end
 
+    KYT.serverLog("performRemoveMedia: slot cleared, device now holds " .. tostring(tc.mediaItem))
+
     if resumeAutoplay and tc.mediaItem then
+        KYT.serverLog("performRemoveMedia: autoplay resumes with " .. tostring(tc.mediaItem))
         self:performTogglePlayMedia()
     end
 end
@@ -184,7 +206,11 @@ local function patchMediaPanel()
 
     local origAddMediaAux = TCRWMMedia.addMediaAux
     function TCRWMMedia:addMediaAux(item, slot)
+        local container = item:getContainer()
+        KYT.serverLog("addMediaAux: " .. KYT.describe(item) .. " from container " ..
+            tostring(container and container:getType()) .. ", slot " .. tostring(slot))
         if item:getWorldItem() and not luautils.walkAdj(self.player, item:getWorldItem():getSquare(), true) then
+            KYT.serverLog("addMediaAux: cannot walk to the world item, cancelled")
             return
         end
         ISInventoryPaneContextMenu.transferIfNeeded(self.player, item)
@@ -200,6 +226,7 @@ local function applyPatch()
         KYT.serverLog("True Music is not loaded, patch not applied")
         return
     end
+    KYT.serverLog("True Music loaded successfully")
     patchMediaPanel()
     if ISTCBoomboxAction.__kytPatched then return end
     ISTCBoomboxAction.__kytPatched = true
@@ -214,6 +241,7 @@ Events.OnGameStart.Add(applyPatch)
 -- server -> client notifications
 Events.OnServerCommand.Add(function(module, command, args)
     if module ~= KYT.MODULE then return end
+    KYT.serverLog("OnServerCommand: " .. tostring(command))
     if command == "mediaLost" then
         local player = getPlayer()
         if player then player:Say(getText("IGUI_TC_media_lost")) end

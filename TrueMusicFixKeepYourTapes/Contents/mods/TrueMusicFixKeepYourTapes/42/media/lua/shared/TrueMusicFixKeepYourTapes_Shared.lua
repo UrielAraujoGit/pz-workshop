@@ -26,6 +26,25 @@ function TMFixKeepYourTapes.serverLog(...)
     print("[Keep Your Tapes] " .. msg)
 end
 
+--- Short description of an item for logs: "Tsarcraft.CassetteX #1234 'My tape'".
+function TMFixKeepYourTapes.describe(item)
+    if not item then return "nil" end
+    local s = tostring(item:getFullType()) .. " #" .. tostring(item:getID())
+    if item:isCustomName() then
+        s = s .. " '" .. tostring(item:getName()) .. "'"
+    end
+    return s
+end
+
+--- Short description of a snapshot for logs.
+function TMFixKeepYourTapes.describeSnap(snap)
+    if type(snap) ~= "table" then return "nil" end
+    local s = tostring(snap.fullType or snap.type)
+    if snap.name then s = s .. " '" .. tostring(snap.name) .. "'" end
+    if snap.condition then s = s .. " cond=" .. tostring(snap.condition) end
+    return s
+end
+
 --- Snapshot key for a device slot (string key: avoids sparse numeric tables when serializing).
 function TMFixKeepYourTapes.slotKey(slot)
     return "s" .. tostring(slot or 1)
@@ -114,6 +133,8 @@ function TMFixKeepYourTapes.restore(snap)
             md[k] = TMFixKeepYourTapes.copyValue(v, 0)
         end
     end
+    TMFixKeepYourTapes.serverLog("restore: created " .. TMFixKeepYourTapes.describe(item) ..
+        " from snapshot " .. TMFixKeepYourTapes.describeSnap(snap))
     return item
 end
 
@@ -121,6 +142,13 @@ end
 function TMFixKeepYourTapes.createMedia(snap, mediaType)
     local item = snap and TMFixKeepYourTapes.restore(snap)
     if item then return item end
+    TMFixKeepYourTapes.serverLog("createMedia: no usable snapshot, recreating by type " .. tostring(mediaType))
     local script = TMFixKeepYourTapes.findMediaScript(mediaType or (snap and snap.type))
-    return script and instanceItem(script:getFullName()) or nil
+    if not script then
+        TMFixKeepYourTapes.serverLog("createMedia: type " .. tostring(mediaType) .. " is not a registered item")
+        return nil
+    end
+    item = instanceItem(script:getFullName())
+    TMFixKeepYourTapes.serverLog("createMedia: created " .. TMFixKeepYourTapes.describe(item))
+    return item
 end
