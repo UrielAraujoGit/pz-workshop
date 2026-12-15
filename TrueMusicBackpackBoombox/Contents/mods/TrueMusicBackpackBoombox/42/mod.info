@@ -1,0 +1,5 @@
+name=True Music - Backpack Boombox
+id=TrueMusicBackpackBoombox
+description=Attach the True Music boombox to a backpack bedroll slot and keep it playing for everyone nearby.
+require=\truemusic
+versionMin=42.0

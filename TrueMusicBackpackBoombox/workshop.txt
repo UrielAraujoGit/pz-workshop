@@ -1,0 +1,5 @@
+version=1
+title=True Music - Backpack Boombox
+description=Attach the True Music boombox to a backpack bedroll slot and keep it playing for everyone nearby.
+tags=Build 42;Audio
+visibility=unlisted

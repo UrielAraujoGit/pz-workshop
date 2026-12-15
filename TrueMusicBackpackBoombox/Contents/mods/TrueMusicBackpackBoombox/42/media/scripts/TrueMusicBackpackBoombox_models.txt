@@ -1,0 +1,34 @@
+module TrueMusicBackpackBoombox
+{
+    /*
+        Same mesh, texture and scale as True Music's Tsarcraft.TCBoombox, plus the placement
+        used when the boombox hangs from a backpack's bedroll slot. Each block is keyed by the
+        body attachment point of the slot (models_characters.txt, bone Bip01_BackPack):
+            bedroll_bottom        -> most backpacks
+            bedroll_bottom_big    -> big hiking bag, survivor bag
+            bedroll_bottom_alice  -> ALICE packs
+        offset / rotate are a starting point: tune them in-game.
+    */
+    model TCBoombox_Attached
+    {
+        mesh = WorldItems/TCBoombox,
+        texture = WorldItems/TCBoombox_BaseColor,
+        scale = 0.0012,
+
+        attachment bedroll_bottom
+        {
+            offset = 0.0 0.0 0.03,
+            rotate = 0.0 0.0 90.0,
+        }
+        attachment bedroll_bottom_big
+        {
+            offset = 0.0 0.0 0.01,
+            rotate = 0.0 0.0 90.0,
+        }
+        attachment bedroll_bottom_alice
+        {
+            offset = 0.0 0.0 0.03,
+            rotate = 0.0 0.0 90.0,
+        }
+    }
+}
