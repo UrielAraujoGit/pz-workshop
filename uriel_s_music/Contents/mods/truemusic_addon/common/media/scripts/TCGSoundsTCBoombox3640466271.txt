@@ -1105,6 +1105,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteCannonsFireforYou
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Cannons - Fire for You.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteCanserberoAceptas
     {
 
@@ -1150,6 +1167,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Canserbero - Mundo de Piedra.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteCaponeINeedSpeed
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Capone - I Need Speed.ogg,
             distanceMax = 75,
 
         }
@@ -1292,6 +1326,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteChingyIDo
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Chingy - I Do.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteChrisRainbowBeLikeaWoman
     {
 
@@ -1303,6 +1354,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Chris Rainbow - Be Like a Woman.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteChristopherLawrenceRushHour
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Christopher Lawrence - Rush Hour.ogg,
             distanceMax = 75,
 
         }
@@ -1354,6 +1422,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Ciro y los Persas - Mírenla.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteCirrusBackOnAMission
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Cirrus - Back On A Mission.ogg,
             distanceMax = 75,
 
         }
@@ -2635,6 +2720,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteDukeDumontOceanDrive
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Duke Dumont - Ocean Drive.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteDukeDumontWontLookBack
     {
 
@@ -2907,6 +3009,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteFelixDaHousecatRocketRide
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Felix Da Housecat - Rocket Ride.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteFIFTYFIFTYCupid
     {
 
@@ -3009,6 +3128,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteFlukeSwitchTwitch
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Fluke - Switch Twitch.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteFourTopsAreYouManEnough
     {
 
@@ -3054,6 +3190,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Franz Ferdinand - This Fffire.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteFREELANDMindKiller
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/FREELAND - Mind Killer.ogg,
             distanceMax = 75,
 
         }
@@ -4199,6 +4352,57 @@ module Tsarcraft
 
     }
 
+    sound CassetteKillingJokeTheDeathAndRescurrectionShow
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Killing Joke - The Death And Rescurrection Show.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteKillradioScavenger
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Killradio - Scavenger.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteKingGeedorahLockjaw
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/King Geedorah - Lockjaw.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteKungsIFeelSoBad
     {
 
@@ -4210,6 +4414,40 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Kungs - I Feel So Bad.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteKygoStoletheShow
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Kygo - Stole the Show.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteKylieMinogueCantGetYouOutofMyHead
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Kylie Minogue - Can't Get You Out of My Head.ogg,
             distanceMax = 75,
 
         }
@@ -5457,6 +5695,57 @@ module Tsarcraft
 
     }
 
+    sound CassetteMFDOOMDoomsdayfeatPebblesTheInvisibleGirl
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/MF DOOM - Doomsday (feat. Pebbles The Invisible Girl).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteMFDOOMOneBeer
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/MF DOOM - One Beer.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteMFDOOMRappSnitchKnishesfeatMrFantastik
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/MF DOOM - Rapp Snitch Knishes (feat. Mr. Fantastik).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteMGMTLittleDarkAge
     {
 
@@ -5899,6 +6188,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteMudvayneDetermined
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Mudvayne - Determined.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteNellyFurtadoPromiscuous
     {
 
@@ -6267,6 +6573,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Paul Oakenfold - C.L.U. (Remixed by Paul Oakenfold).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassettePaulVanDykNothingButYou
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Paul Van Dyk - Nothing But You.ogg,
             distanceMax = 75,
 
         }
@@ -6715,6 +7038,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteQueensOfTheStoneAgeInMyHead
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Queens Of The Stone Age - In My Head.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteQueensoftheStoneAgeNoOneKnows
     {
 
@@ -7140,6 +7480,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteRiseAgainstGiveItAll
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Rise Against - Give It All.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteRitonFakeIDCokeRumRemix
     {
 
@@ -7412,6 +7769,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteSeptembreIAmWeightless
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Septembre - I Am Weightless.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteSergioMendesBrasil66MaisQueNada
     {
 
@@ -7508,6 +7882,91 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Sharon Jones & The Dap-Kings - How Long Do I Have to Wait for You.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteSinHardEBM
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Sin - Hard EBM.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteSkindredNobody
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Skindred - Nobody.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteSlyBoogyThatzMyName
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Sly Boogy - That'z My Name.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteSnapcaseSkeptic
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Snapcase - Skeptic.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteSnoopDoggTheDoorsRidersOnTheStorm
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Snoop Dogg & The Doors - Riders On The Storm.ogg,
             distanceMax = 75,
 
         }
@@ -7905,6 +8364,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteSonicAnimationEVille
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Sonic Animation - E-Ville.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteSoundgardenBlackHoleSun
     {
 
@@ -7950,6 +8426,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Spandau Ballet - True.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteSpiderBaitBlackBetty
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/SpiderBait - Black Betty.ogg,
             distanceMax = 75,
 
         }
@@ -8721,6 +9214,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteTerrorSquadftFatJoeLeanBack
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Terror Squad ft Fat Joe - Lean Back.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteTheBeatlesHeyJude
     {
 
@@ -8749,6 +9259,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/The Beatles - Let It Be.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTheBronxNoticeOfEviction
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/The Bronx - Notice Of Eviction.ogg,
             distanceMax = 75,
 
         }
@@ -9129,6 +9656,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteUnwrittenLawTheCelebrationSong
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Unwritten Law - The Celebration Song.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteUSHERYeah
     {
 
@@ -9446,6 +9990,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/WILLOW - Wait a Minute!.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteXZibitLAX
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/X-Zibit - LAX.ogg,
             distanceMax = 75,
 
         }
