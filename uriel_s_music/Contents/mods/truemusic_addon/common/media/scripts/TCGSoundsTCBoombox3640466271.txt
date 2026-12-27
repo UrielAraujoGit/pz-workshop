@@ -204,6 +204,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteAliceInChainsNutshell
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Alice In Chains - Nutshell.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteALISONLifted
     {
 
@@ -232,6 +249,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/alt-J - Tessellate.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteAmericaAHorseWithNoName
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/America - A Horse With No Name.ogg,
             distanceMax = 75,
 
         }
@@ -323,6 +357,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteArianaGrandeSideToSide
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Ariana Grande - Side To Side.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteArianaGrandethankunext
     {
 
@@ -334,6 +385,40 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Ariana Grande - thank u next.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteArtemasilikethewayyoukissme
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Artemas - i like the way you kiss me.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteAudioslaveLikeaStone
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Audioslave - Like a Stone.ogg,
             distanceMax = 75,
 
         }
@@ -1184,6 +1269,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Chico Rose - Somebody's Watching Me.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteChildishGambinoRedbone
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Childish Gambino - Redbone.ogg,
             distanceMax = 75,
 
         }
@@ -2924,6 +3026,40 @@ module Tsarcraft
 
     }
 
+    sound CassetteFranzFerdinandTakeMeOut
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Franz Ferdinand - Take Me Out.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteFranzFerdinandThisFffire
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Franz Ferdinand - This Fffire.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteGeorgeThorogoodTheDestroyersBadToTheBone
     {
 
@@ -4046,6 +4182,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteKieszaHideaway
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Kiesza - Hideaway.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteKungsIFeelSoBad
     {
 
@@ -4125,6 +4278,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Lady Gaga - Bad Romance.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLadyGagaJudas
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lady Gaga - Judas.ogg,
             distanceMax = 75,
 
         }
@@ -5287,6 +5457,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteMGMTLittleDarkAge
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/MGMT - Little Dark Age.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteMichaelHunterGTASanAndreas
     {
 
@@ -5553,6 +5740,57 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Mild Minds - DESTINATIONS.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteMiracleMusicalDreamSweetinSeaMajor
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Miracle Musical - Dream Sweet in Sea Major.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteMiracleMusicalLabyrinth
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Miracle Musical - Labyrinth.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteMiracleMusicalTheMindElectric
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Miracle Musical - The Mind Electric.ogg,
             distanceMax = 75,
 
         }
@@ -5842,6 +6080,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Nirvana - Smells Like Teen Spirit.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteNoDoubtDontSpeak
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/No Doubt - Don't Speak.ogg,
             distanceMax = 75,
 
         }
@@ -6256,6 +6511,40 @@ module Tsarcraft
 
     }
 
+    sound CassettePropellerheadsSpybreak
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Propellerheads - Spybreak.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassettePropellerheadsSpybreakShortOne
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Propellerheads - Spybreak (Short One).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassettePuredeepIllustrious
     {
 
@@ -6409,6 +6698,40 @@ module Tsarcraft
 
     }
 
+    sound CassetteQueensoftheStoneAgeGoWithTheFlow
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Queens of the Stone Age - Go With The Flow.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteQueensoftheStoneAgeNoOneKnows
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Queens of the Stone Age - No One Knows.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteQueenSomebodyToLove
     {
 
@@ -6471,6 +6794,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Radiohead - Exit Music (For A Film).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteRadioheadJust
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Radiohead - Just.ogg,
             distanceMax = 75,
 
         }
@@ -8953,6 +9293,40 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Viejas Locas - Todo Sigue Igual.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteVirusLunadeMielenlaMano
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Virus - Luna de Miel en la Mano.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteVirusWaduWadu
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Virus - Wadu Wadu.ogg,
             distanceMax = 75,
 
         }
