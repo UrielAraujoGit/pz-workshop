@@ -1309,6 +1309,91 @@ module Tsarcraft
 
     }
 
+    sound CassetteChildishGambino3005
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Childish Gambino - 3005.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteChildishGambinoFeelsLikeSummer
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Childish Gambino - Feels Like Summer.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteChildishGambinoHeartbeat
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Childish Gambino - Heartbeat.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteChildishGambinoLes
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Childish Gambino - Les.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteChildishGambinoMeandYourMama
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Childish Gambino - Me and Your Mama.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteChildishGambinoRedbone
     {
 
@@ -3349,6 +3434,40 @@ module Tsarcraft
 
     }
 
+    sound CassetteGorillazNovemberHasCome
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Gorillaz - November Has Come.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteGorillazShesMyCollarfeatKaliUchis
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Gorillaz - She's My Collar (feat. Kali Uchis).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteGotyeSevenHoursWithABackseatDriver
     {
 
@@ -4012,6 +4131,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteJusticeNeverender
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Justice - Neverender.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteKaliUchisAfterTheStorm
     {
 
@@ -4380,6 +4516,40 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Killradio - Scavenger.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteKingGeedorahAntiMatterfeatMrFantastik
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/King Geedorah - Anti-Matter (feat. Mr Fantastik).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteKingGeedorahFazers
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/King Geedorah - Fazers.ogg,
             distanceMax = 75,
 
         }
@@ -5695,6 +5865,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteMFDOOMAllCaps
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/MF DOOM - All Caps.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteMFDOOMDoomsdayfeatPebblesTheInvisibleGirl
     {
 
@@ -5706,6 +5893,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/MF DOOM - Doomsday (feat. Pebbles The Invisible Girl).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteMFDOOMHoeCakes
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/MF DOOM - Hoe Cakes.ogg,
             distanceMax = 75,
 
         }
@@ -5740,6 +5944,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/MF DOOM - Rapp Snitch Knishes (feat. Mr. Fantastik).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteMFDOOMRhymesLikeDimesfeatDJCucumberSlice
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/MF DOOM - Rhymes Like Dimes (feat. DJ Cucumber Slice).ogg,
             distanceMax = 75,
 
         }
@@ -9163,6 +9384,329 @@ module Tsarcraft
 
     }
 
+    sound CassetteTameImpalaApocalypseDreams
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Apocalypse Dreams.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaBorderline
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Borderline.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaCauseImaMan
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - 'Cause I'm a Man.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaEventually
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Eventually.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaFeelsLikeWeOnlyGoBackwards
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Feels Like We Only Go Backwards.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaFIFA21WorldPremiere
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - FIFA 21 World Premiere.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaLetItHappen
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Let It Happen.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaLoser
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Loser.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaMindMischief
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Mind Mischief.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaMyOldWays
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - My Old Ways.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaNangs
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Nangs.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaOneMoreYear
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - One More Year.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaPosthumousForgiveness
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Posthumous Forgiveness.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaRunwayHousesCityClouds
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Runway Houses City Clouds.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaSayItRightLyrics
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Say It Right Lyrics.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaTheLessIKnowtheBetter
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - The Less I Know the Better.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaTheMoment
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - The Moment.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaThundercatNoMoreLies
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala & Thundercat - No More Lies.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTameImpalaWhyWontTheyTalkToMe
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tame Impala - Why Won't They Talk To Me.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteTaylorSwiftLookWhatYouMadeMeDo
     {
 
@@ -9191,6 +9735,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Taylor Swift - We Are Never Ever Getting Back Together.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTchaikovskyPianoConcertoNo1inBFlatMinorOp23TH551Allegronontroppoemoltomaestroso
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Tchaikovsky - Piano Concerto No. 1 in B-Flat Minor, Op. 23, TH 55_ 1. Allegro non troppo e molto maestroso.ogg,
             distanceMax = 75,
 
         }
