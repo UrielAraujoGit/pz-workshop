@@ -816,6 +816,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteBonJoviLivinOnaPrayer
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Bon Jovi - Livin' On a Prayer.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteBosanskaartiljerija
     {
 
@@ -1632,6 +1649,40 @@ module Tsarcraft
 
     }
 
+    sound CassetteCreedHigher
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Creed - Higher.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteCrimsonDuskSpiralofAnts
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Crimson Dusk - Spiral of Ants.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteCrystalWatersGypsyWomanShesHomelessLaDaDeeLaDaDaBasementBoyStripToTheBoneMix
     {
 
@@ -1932,6 +1983,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Daft Punk - Derezzed (Remixed by The Glitch Mob).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteDaftPunkDigitalLove
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Daft Punk - Digital Love.ogg,
             distanceMax = 75,
 
         }
@@ -2839,6 +2907,57 @@ module Tsarcraft
 
     }
 
+    sound CassetteDuranDuranHungryLiketheWolf
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Duran Duran - Hungry Like the Wolf.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteDuranDuranInvisible
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Duran Duran - Invisible.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteDuranDuranRio
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Duran Duran - Rio.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteDWIGOrangeEvening
     {
 
@@ -2969,6 +3088,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/E. Live - Do Me Like That.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteEminemLovetheWayYouLiefeatRihanna
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Eminem - Love the Way You Lie (feat. Rihanna).ogg,
             distanceMax = 75,
 
         }
@@ -3638,6 +3774,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteGustavoCeratiBajan
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Gustavo Cerati - Bajan.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteGustavoCeratiBocanada
     {
 
@@ -3734,6 +3887,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Gustavo Cerati - Me Quedo Aqui.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteGustavoCeratiOtraPiel
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Gustavo Cerati - Otra Piel.ogg,
             distanceMax = 75,
 
         }
@@ -4040,6 +4210,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Jeff Buckley - Forget Her.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteJeffBuckleyGrace
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Jeff Buckley - Grace.ogg,
             distanceMax = 75,
 
         }
@@ -5117,6 +5304,550 @@ module Tsarcraft
 
     }
 
+    sound CassetteLemonDemonActionMovieHeroBoy
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Action Movie Hero Boy.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonAMaskofMyOwnFace
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - A Mask of My Own Face.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonAmnesiaWasHerName
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Amnesia Was Her Name.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonAuroraBorealis
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Aurora Borealis.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonBillWatterson
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Bill Watterson.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonBRODYQUEST
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - BRODYQUEST.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonCabinetMan
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Cabinet Man.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonChristmasWillBeSoon
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Christmas Will Be Soon.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonEighthWonder
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Eighth Wonder.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonFine
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Fine.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonIveGotSomeFallingtoDo
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - I've Got Some Falling to Do.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonJaws
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Jaws.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonKnifeFight
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Knife Fight.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonLawnmower
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Lawnmower.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonLifetimeAchievementAward
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Lifetime Achievement Award.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonMarketland
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Marketland.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonModify
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Modify.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonOdetoCrayola
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Ode to Crayola.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonPreludetoPresents
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Prelude to Presents.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonRedesignYourLogo
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Redesign Your Logo.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonSad
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Sad.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonSundial
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Sundial.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonTheMachine
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - The Machine.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonTheOcean
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - The Ocean.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonTheOnlyHouseThatsNotOnFireYet
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - The Only House That's Not On Fire (Yet).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonTheSatiristsLoveSong
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - The Satirist's Love Song.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonTheUltimateShowdownofUltimateDestiny
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - The Ultimate Showdown of Ultimate Destiny.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonTouchToneTelephone
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Touch-Tone Telephone.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonTwoTrucks
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Two Trucks.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonWhatWillHappenWillHappen
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - What Will Happen Will Happen.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonWordDisassociation
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - Word Disassociation.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLemonDemonYoureattheParty
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Lemon Demon - You're at the Party.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteLeonGiecoBandidosRurales
     {
 
@@ -5519,6 +6250,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Los Enanitos Verdes - Cada Vez Que Digo Adios.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteLosEnanitosVerdesFrancesLimón
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Los Enanitos Verdes - Frances Limón.ogg,
             distanceMax = 75,
 
         }
@@ -6426,6 +7174,57 @@ module Tsarcraft
 
     }
 
+    sound CassetteNeilCicieregaBustin
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Neil Cicierega - Bustin.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteNeilCicieregaShit
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Neil Cicierega - Shit.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteNeilCicieregaSmooth
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Neil Cicierega - Smooth.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteNellyFurtadoPromiscuous
     {
 
@@ -6658,6 +7457,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Oliver Cheatham - Get Down Saturday Night.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteOliviaNewtonJohnPhysical
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Olivia Newton-John - Physical.ogg,
             distanceMax = 75,
 
         }
@@ -7378,6 +8194,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteRadioheadLetDown
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Radiohead - Let Down.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteRadioheadNoSurprises
     {
 
@@ -7525,6 +8358,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Ratones Paranoicos - Sigue Girando.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteRedHotChiliPeppersCantStop
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Red Hot Chili Peppers - Can't Stop.ogg,
             distanceMax = 75,
 
         }
@@ -8296,6 +9146,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteSodaStereoElRito
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Soda Stereo - El Rito.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteSodaStereoEnLaCiudadDeLaFuria
     {
 
@@ -8341,6 +9208,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Soda Stereo - Estoy Azulado.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteSodaStereoFue
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Soda Stereo - Fue.ogg,
             distanceMax = 75,
 
         }
@@ -8426,6 +9310,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Soda Stereo - Nada Personal.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteSodaStereoNoExistes
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Soda Stereo - No Existes.ogg,
             distanceMax = 75,
 
         }
@@ -9843,6 +10744,23 @@ module Tsarcraft
 
     }
 
+    sound CassetteTheCardigansLovefool
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/The Cardigans - Lovefool.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteTheCrystalMethodTheGridRemixedbyTheCrystalMethod
     {
 
@@ -10183,6 +11101,57 @@ module Tsarcraft
 
     }
 
+    sound CassetteTWRPAHumansTouchfeatMcKennaRae
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/TWRP - A Human's Touch (feat. McKenna Rae).ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTWRPAllNightForever
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/TWRP - All Night Forever.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteTWRPHiddenPotential
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/TWRP - Hidden Potential.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
     sound CassetteTylerTheCreatorEARFQUAKE
     {
 
@@ -10262,6 +11231,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Van Halen - Jump.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteVelvetRevolverSlither
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Velvet Revolver - Slither.ogg,
             distanceMax = 75,
 
         }
@@ -10381,6 +11367,23 @@ module Tsarcraft
         {
 
             file = media/yourMusic/TCBoombox/Viejas Locas - Perra.ogg,
+            distanceMax = 75,
+
+        }
+
+    }
+
+    sound CassetteViejasLocasQueVasAHacerTanSolaHoy
+    {
+
+        category = Entertainment,
+        master = Ambient,
+
+        clip
+
+        {
+
+            file = media/yourMusic/TCBoombox/Viejas Locas - Que Vas A Hacer Tan Sola Hoy.ogg,
             distanceMax = 75,
 
         }
