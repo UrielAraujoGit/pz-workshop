@@ -14,3 +14,5 @@ pz-music-raw/utils/add-vehicle-distributions.sh
 pz-music-raw/utils/create-cassette-items.sh
 pz-music-raw/utils/create-sound.sh
 pz-music-raw/utils/create-music-definitions.sh
+# Claude Code personal settings
+.claude/settings.local.json

@@ -14,6 +14,9 @@ local TBB = TrueMusicBackpackBoombox
 TBB.ITEM = "Tsarcraft.TCBoombox"
 -- model with bedroll_bottom* placement blocks: scripts/TrueMusicBackpackBoombox_models.txt
 TBB.STATIC_MODEL = "TrueMusicBackpackBoombox.TCBoombox_Attached"
+-- inventory and hotbar icon: the game prefixes "Item_", so this loads
+-- media/textures/Item_TCBoomboxBackpack_icon.png
+TBB.ICON = "TCBoomboxBackpack_icon"
 
 -- AttachedLocations.lua (group "Human") names used by the three bedroll slots
 TBB.BEDROLL_LOCATIONS = { "Bedroll Bottom", "Bedroll Bottom Big", "Bedroll Bottom ALICE" }
@@ -38,6 +41,7 @@ function TBB.patchItemScript()
     end
     script:DoParam("AttachmentType = Bedroll")
     script:DoParam("StaticModel = " .. TBB.STATIC_MODEL)
+    script:DoParam("Icon = " .. TBB.ICON)
 end
 
 -- Scripts can be (re)loaded after Lua; patch again once the world's scripts are in place.
